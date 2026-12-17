@@ -2,17 +2,34 @@
 
 [**▶ Play the game online**](https://pes2016-java.ayenaye.workers.dev/)
 
-*PES 2016* is a Java ME (J2ME) mobile football game. This project runs it in a modern web browser and adds online multiplayer, so you can play it on a phone or PC without a Java phone.
+PES 2016 (Java) is a Java ME (J2ME) mobile football game. This project ports it to run in a web browser (WebAssembly) with online multiplayer, plus new features and fixes. It's a mod of the original PES 2011 JAR, as far as I know. The `.jar` version is also available: open the site and click the PES ball.
 
-## Features
-- Plays in the browser: a WebAssembly GC build by default, with an automatic JavaScript fallback (`javascript.html`) for browsers that can't run it
-- Online multiplayer: public matchmaking, or a private room with a 10-character code (works over the internet)
-- Adjustable online input buffer (2 to 5 ticks) with optional network stats
-- Controls, Graphics, Cheers and Downloads panels
-- Download the Java ME `.jar` to play on a real phone or emulator
+## What's new
+- **Hold # to Sprint:** helpful if you struggle with double-tapping or prefer a controller
+- **Camera views:** added Tele, DW and Blimp
+- **Player indicators:** choose indicators, P1/P2 labels, player names above heads, or hide them
+- **Text size** options (some sizes may look slightly off depending on the font)
+- **Font styles:** several fonts to customize the look
+- **Pass target indicator:** the player you're passing to also gets an indicator above their head
+- **Lag fixes** and **text placement fixes**
+- Modern controls and a custom UI (floating balls for Controls, Graphics, Cheers and Downloads)
+
+## Multiplayer
+- **Online (browser):** public matchmaking or private rooms with a 10-character code. Still a work in progress; there can be frame drops when both players are in an online match.
+- **LAN (JAR version):** Radmin VPN (PC only), ZeroTier (phones and PC), or local network. LAN is currently the most reliable option.
+- The server address and port are editable in the JAR versions, so you can host your own server and share the address and port with other players.
+
+## Play on emulators
+- PC: [KEmulator 2.22.1](https://github.com/shinovon/KEmulator/releases/tag/v2.22.1)
+- Android: J2ME Loader (releases on GitHub and Google Play)
 
 ## How it works
-A Cloudflare Worker (`relay.mjs`) serves the game from `dist/` and runs the multiplayer relay with a SQLite-backed Durable Object over WebSocket. See [`DEPLOY_ON_WINDOWS.txt`](DEPLOY_ON_WINDOWS.txt) for deployment and a two-device test, and `/api/pes/health` on the deployed site to check the relay.
+A Cloudflare Worker serves the game and the multiplayer relay (Workers Static Assets plus a SQLite-backed Durable Object over WebSocket). See [`DEPLOY_ON_WINDOWS.txt`](DEPLOY_ON_WINDOWS.txt) for deployment steps.
+
+## Feedback and community
+Suggestions, feature requests and bug reports are welcome. If you have another PES Java version or you're a modder and want these features added to it, let me know. Player transfers aren't planned.
+- Discord: https://discord.gg/tMEt9cnbJ
+- X: https://x.com/iAyenaye/
 
 ## Disclaimer
-This is an unofficial fan project and is not affiliated with or endorsed by Konami or the PES rights holders. Game names, content and third-party assets remain the property of their respective owners. No license to redistribute those materials is granted by this repository, and the repository is public for source availability only.
+This is an unofficial fan project and is not affiliated with or endorsed by Konami or the eFootball / PES rights holders. Game names, content and third-party assets remain the property of their respective owners. No license to redistribute those materials is granted by this repository, and the repository is public for source availability only.
