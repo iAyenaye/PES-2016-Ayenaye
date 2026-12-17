@@ -1,0 +1,45 @@
+Summary for PES2016_Online.jar
+Decompiled with CFR 0.152
+
+
+c
+----------------------------
+
+b()
+  Unable to fully structure code
+d(int )
+  Unable to fully structure code
+w()
+  Unable to fully structure code
+N()
+  Unable to fully structure code
+
+
+b
+----------------------------
+
+aH()
+  Unable to fully structure code
+bl()
+  Unable to fully structure code
+paint(javax.microedition.lcdui.Graphics )
+  Exception : org.benf.cfr.reader.util.ConfusedCFRException: Started 2 blocks at once
+
+
+g
+----------------------------
+
+o()
+  Unable to fully structure code
+  Could not resolve type clashes
+v()
+  Unable to fully structure code
+I()
+  Unable to fully structure code
+
+
+zOnline
+----------------------------
+
+run()
+  Exception : org.benf.cfr.reader.util.ConfusedCFRException: Tried to end blocks [0[TRYBLOCK]], but top level block is 21[MONITOR]

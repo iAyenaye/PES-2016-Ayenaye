@@ -1,0 +1,36 @@
+PES 2016 - Online Worker deployment
+
+1. Install a current Node.js LTS from https://nodejs.org/.
+2. Extract this ZIP. Open the PES2016_TeaVM_MIDP folder (it contains wrangler.jsonc).
+3. In Windows File Explorer, type cmd in the address bar and press Enter.
+   On macOS/Linux, open a terminal in this folder instead.
+4. Run these two commands and authorize your Cloudflare account when prompted:
+
+   npx wrangler@4 login
+   npx wrangler@4 deploy
+
+   If you have multiple Cloudflare accounts, choose the one you want to deploy to.
+   If Wrangler reports that your workers.dev subdomain is not registered, set one up
+   in Cloudflare then run the deploy command again.
+5. Copy the workers.dev URL printed by Wrangler. Open it on both devices.
+   Do NOT use the pages.dev address to join a match. You can keep the Pages site
+   and add a Play Online link there pointing to the Worker URL.
+6. Append /api/pes/health to the Worker URL. It should return
+   {"ok":true,"relay":"pes-v1"}. This checks Worker routing (not room matching).
+7. In the game, select ONLINE on both devices. For a private match, pick LAN HOST
+   on device one and LAN JOIN CODE on device two; enter the displayed 10-character
+   code. Despite its name, the room can work over the internet on the same Worker URL.
+
+Browser builds and two-device test
+- / opens the WASM GC build by default. Browsers that cannot launch it fall
+  back to /javascript.html. Both use the same v3 relay and input format.
+- Settings > Online: pick 2, 3, 4 or 5 input ticks and optionally enable stats.
+  Set different values on two clients and verify that they agree on the larger
+  setting. For older v3 clients, the relay falls back to 2–3 ticks as before.
+- At 52 ms per tick, 2–5 ticks add 104–260 ms of scheduled buffering. Turn stats
+  on before testing. Start a match, play through several possessions, and
+  verify either player can leave. Static hosting alone cannot match players.
+
+Java ME download
+- After deploying to the Worker, reload the site, open the PES ball, and select Download .jar beside PES 2016. The link serves the updated Java ME build.
+- If the PES ball is on a separate static Pages site, redeploy that site with the updated dist directory too.
